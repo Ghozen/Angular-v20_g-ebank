@@ -1,0 +1,43 @@
+<div class="grid -mt-7 -ml-5 -mr-8">
+ <div class="col-6">
+    <div class="card shadow-2">
+        <h2>Nouveau client</h2>
+       <div>
+           <span>Nom</span>
+           <input class="w-full" pInputText [(ngModel)]="client.nom"
+           />
+       </div>
+        <div class="mt-1">
+            <span>Prénom</span>
+            <input class="w-full" pInputText [(ngModel)]="client.prenom"
+            />
+        </div>
+        <div class="mt-1">
+            <span>Adresse</span>
+            <input class="w-full" pInputText [(ngModel)]="client.adress"
+            />
+        </div>
+        <div class="mt-1">
+            <span>Téléphone</span>
+            <input class="w-full" pInputText [(ngModel)]="client.telephone"
+            />
+        </div>
+        <div class="flex justify-content-end mt-2">
+            <p-button label="Enregistrer" (click)="save()"></p-button>
+        </div>
+    </div>
+ </div>
+    <div class="col-6">
+        <div class="card shadow-2">
+            <h2>Liste des clients</h2>
+            @for (clien of clientList; track clien.nom){
+                <div>
+                    <span>{{clien.nom}}</span>
+                    <span class="mr-2">{{clien.prenom}}</span>
+                    <span class="mr-2">{{clien.adress}}</span>
+                    <span>{{clien.telephone}}</span>
+                </div>
+            }
+        </div>
+    </div>
+</div>

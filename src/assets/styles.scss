@@ -1,0 +1,186 @@
+
+/* You can add global styles to this file, and also import other style files */
+@use './tailwind.css';
+@use './layout/layout.scss';
+@use 'primeicons/primeicons.css';
+@use './demo/demo.scss';
+@use "primeflex/primeflex.scss";
+
+/*
+ * ====================================================================
+ * VARIABLES DE PERSONNALISATION
+ * ====================================================================
+ */
+$sidebar-width: 15rem;        /* Largeur du Sidebar */
+$button-offset: 0.8rem;       /* Marge standard du bouton toggle du logo */
+$logo-section-padding: 0.5rem; /* Padding interne de la section logo */
+
+/*
+ * ====================================================================
+ * EFFET 3D (APPLIQUÉ GLOBALEMENT)
+ * Ajout d'une ombre douce (box-shadow) pour créer l'effet de profondeur.
+ * ====================================================================
+ */
+
+.layout-sidebar,
+.layout-topbar {
+    /* Ombre subtile pour le relief */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.layout-sidebar {
+    z-index: 1100; /* Priorité visuelle */
+}
+
+.layout-topbar {
+    z-index: 1000;
+}
+
+
+/*
+ * ====================================================================
+ * STYLES DE LA NOUVELLE SECTION LOGO DYNAMIQUE DU SIDEBAR
+ * ====================================================================
+ */
+
+.layout-sidebar {
+    width: $sidebar-width !important;
+    /* Le sidebar doit être en flex-column pour gérer l'espace verticalement */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Conteneur pour le logo et le menu (position: relative est crucial) */
+.layout-sidebar .menu-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Prend toute la hauteur disponible dans le sidebar */
+}
+
+/* Styles du Bouton de bascule du Logo */
+.layout-sidebar .menu-container > .logo-toggle-button {
+    position: absolute;
+    top: $button-offset;
+    right: $button-offset;
+    z-index: 100;
+    width: 2rem;
+    height: 2rem;
+    border: none;
+    background: var(--surface-card);
+    color: var(--text-color);
+    cursor: pointer;
+    border-radius: 0%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-2);
+    transition: all 0.3s ease-in-out; /* Transition pour le mouvement */
+}
+
+/* Position du Bouton lorsque l'image est visible (flottant sur l'image) */
+.layout-sidebar .menu-container > .logo-toggle-button.logo-button-over-image {
+    top: $logo-section-padding - 0.4rem; /* Ajustement visuel pour flotter sur l'image */
+    right: $logo-section-padding - 0.4rem;
+}
+
+/* Section du logo (le carré dynamique) */
+.layout-sidebar .logo-section {
+    position: relative;
+    padding: $logo-section-padding;
+    box-sizing: border-box;
+    transition: all 0.3s ease-in-out;
+    flex-shrink: 0;
+    height: $sidebar-width;
+}
+
+/* Le carré qui contient l'image */
+.layout-sidebar .logo-square {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface-100);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.layout-sidebar .logo-square .company-logo {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+/* Logique de bascule (quand l'image est cachée) */
+.layout-sidebar .logo-section.logo-hidden {
+    height: 0;
+    padding: 0;
+    opacity: 0;
+}
+
+
+/* Le Menu doit prendre l'espace restant */
+.layout-sidebar .layout-menu {
+    flex-grow: 1;
+    overflow-y: auto;
+}
+.layout-sidebar .layout-menu.full-height-menu {
+    padding-top: 1rem;
+}
+
+
+/*
+ * ====================================================================
+ * RÈGLES DE PERSONNALISATION DU LAYOUT (Desktop - Menu Statique)
+ * Objectif : Topbar Full-Width (100%) et Sidebar en dessous
+ * ====================================================================
+ */
+
+@media (min-width: 992px) {
+
+    /* 1. LE TOPBAR : Prend toute la largeur et reste fixé en haut */
+    .layout-wrapper.layout-static .layout-topbar {
+        left: 0 !important;
+        width: 100% !important;
+        z-index: 1101; /* Doit être au-dessus du sidebar pour l'ombre */
+    }
+
+    /* 2. LE SIDEBAR : Commence APRÈS le Topbar (4rem est la hauteur standard) */
+    .layout-wrapper.layout-static .layout-sidebar {
+        top: 4rem !important; /* Hauteur du Topbar définie dans _topbar.scss */
+        height: calc(100vh - 4rem) !important; /* Hauteur totale moins le topbar */
+        left: 0 !important;
+        z-index: 1100;
+    }
+
+    /* 3. LE CONTENU PRINCIPAL : Garde la marge gauche pour ne pas passer sous le menu */
+    .layout-wrapper.layout-static .layout-main-container {
+        margin-left: $sidebar-width !important;
+        padding-top: 4rem; /* S'assure que le contenu ne passe pas sous le topbar */
+        transition: margin-left 0.2s;
+    }
+
+    /* ⚡ CORRECTION PADDING */
+    .layout-wrapper.layout-static .layout-main-container .layout-main {
+        padding: 1rem;
+    }
+
+    /* --- ÉTAT FERMÉ (layout-static-inactive) --- */
+
+    .layout-wrapper.layout-static.layout-static-inactive .layout-sidebar {
+        /* Le sidebar sort de l'écran vers la gauche */
+        left: -$sidebar-width !important;
+    }
+
+    .layout-wrapper.layout-static.layout-static-inactive .layout-topbar {
+        /* Le topbar reste sur toute la largeur */
+        left: 0 !important;
+        width: 100% !important;
+    }
+
+    .layout-wrapper.layout-static.layout-static-inactive .layout-main-container {
+        /* Le contenu prend toute la largeur */
+        margin-left: 0 !important;
+    }
+}

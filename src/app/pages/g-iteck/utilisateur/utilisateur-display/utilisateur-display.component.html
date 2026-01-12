@@ -1,0 +1,44 @@
+<div>
+    <h1>{{title}}</h1>
+    <div class="card shadow-2 p-3">
+        <div class="mt-4">
+            <p-float-label>
+                <input type="text"
+                       pInputTextarea class="w-full" formControlName="nom"
+                />
+                <label>Nom</label>
+            </p-float-label>
+        </div>
+
+        <div class="mt-4">
+            <p-float-label>
+                    <input type="text"
+                           pInputTextarea class="w-full" formControlName="prenom"
+                    />
+
+                <label>Prénom</label>
+            </p-float-label>
+        </div>
+        <div class="mt-4">
+            <p-float-label>
+                <input type="text"
+                       pInputTextarea class="w-full" formControlName="telephone"
+                />
+                <label>Téléphone</label>
+            </p-float-label>
+        </div>
+        <div class="mt-4">
+            <p-float-label>
+                <input type="text"
+                       pInputTextarea class="w-full" formControlName="email"
+                />
+                <label>E-mail</label>
+            </p-float-label>
+        </div>
+        <div class="mt-4 flex justify-content-end" >
+            <p-button label="Enregister" (click)="saveUtilisateur()">
+            </p-button>
+        </div>
+    </div>
+</div>
+
