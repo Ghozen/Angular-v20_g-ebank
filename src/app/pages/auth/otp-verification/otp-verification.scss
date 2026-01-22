@@ -1,0 +1,108 @@
+:host {
+    --primary-color: #1e3a8a; // Bleu bancaire (identique à l'enregistrement)
+    --accent-color: #f59e0b;  // Or/Ambre
+    --bg-gradient: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+
+    display: block;
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.otp-wrapper {
+    width: 100%;
+    max-width: 450px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.custom-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    padding: 2.5rem;
+    border: none;
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            span { color: var(--accent-color); }
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        p {
+            color: #64748b;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+    }
+}
+
+.field {
+    margin-bottom: 2rem;
+
+    label {
+        display: block;
+        margin-bottom: 0.75rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    input {
+        border-radius: 12px !important;
+        padding: 0.1rem !important;
+        font-size: 1.5rem !important;
+        letter-spacing: 0.5rem;
+        font-weight: 700;
+        width: 100%;
+        border: 2px solid #e2e8f0;
+        transition: all 0.3s ease;
+
+        &:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+    }
+}
+
+.btn-verify {
+    background: var(--primary-color) !important;
+    border: none !important;
+    height: 3.5rem;
+    border-radius: 50px !important; // Bouton arrondi
+    font-weight: 700;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(30, 58, 138, 0.4);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

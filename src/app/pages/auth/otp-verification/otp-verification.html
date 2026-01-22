@@ -1,0 +1,45 @@
+<div class="otp-wrapper">
+    <p-toast></p-toast>
+
+    <div class="custom-card">
+        <div class="auth-header">
+            <div class="logo">G-eBank<span>.</span></div>
+            <h2>Vérification de sécurité</h2>
+            <p>Pour activer votre compte, veuillez saisir le code de vérification envoyé par email.</p>
+        </div>
+
+        <form [formGroup]="otpForm" (ngSubmit)="onVerify()" class="p-fluid">
+            <div class="field">
+                <label for="otp">Code OTP</label>
+                <input
+                    type="text"
+                    pInputText
+                    id="otp"
+                    formControlName="code"
+                    placeholder="••••••"
+                    class="text-center"
+                    maxlength="6" />
+
+                @if (otpForm.get('code')?.touched && otpForm.get('code')?.invalid) {
+                    <small class="p-error block text-center mt-2">
+                        Le code est requis pour l'activation.
+                    </small>
+                }
+            </div>
+
+            <p-button
+                label="Activer mon compte"
+                type="submit"
+                styleClass="btn-verify"
+                [disabled]="otpForm.invalid"
+                icon="pi pi-check-circle">
+            </p-button>
+
+            <div class="text-center mt-4">
+                <a href="/auth/connexion" style="color: #64748b; text-decoration: none; font-size: 0.9rem;">
+                    <i class="pi pi-arrow-left mr-1"></i> Retour à la connexion
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,127 @@
+<div class="registration-wrapper">
+    <p-card class="custom-card">
+        <ng-template pTemplate="header">
+            <div class="p-4 text-center">
+                <h2>Rejoignez Notre Banque</h2>
+                <p>Ouvrez votre compte en quelques minutes</p>
+            </div>
+        </ng-template>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="p-fluid">
+
+            <div class="section-title">
+                <i class="pi pi-user"></i> Informations Personnelles
+            </div>
+            <div class="grid form-grid">
+                <div class="col-12 md:col-6 field">
+                    <label for="firstName">Prénom</label>
+                    <span class="p-input-icon-left">
+                        <i class="pi pi-user"></i>
+                        <input pInputText id="firstName" formControlName="firstName"
+                               [class.ng-invalid]="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid"
+                               placeholder="Ex: Jean" />
+                    </span>
+                    @if (registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid) {
+                        <small class="p-error">Le prénom est obligatoire.</small>
+                    }
+
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label for="lastName">Nom</label>
+                    <input pInputText id="lastName" formControlName="lastName" placeholder="Ex: Dupont" />
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label for="email">Email Professionnel</label>
+                    <span class="p-input-icon-left">
+                        <i class="pi pi-envelope"></i>
+                        <input pInputText id="email" formControlName="email" type="email" />
+                    </span>
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label for="telephone">Numéro de Téléphone</label>
+                    <span class="p-input-icon-left">
+                        <i class="pi pi-phone"></i>
+                        <input pInputText id="telephone" formControlName="telephone" placeholder="Ex: 01020304" />
+                    </span>
+                </div>
+
+                <div class="col-12 field">
+                    <label for="adresse">Adresse Résidentielle complète</label>
+                    <input pInputText id="adresse" formControlName="adresse" />
+                </div>
+            </div>
+
+            <div class="section-title">
+                <i class="pi pi-id-card"></i> Identité & Documents
+            </div>
+            <div class="grid form-grid">
+                <div class="col-12 md:col-6 field">
+                    <label for="typePieceIdentite">Type de Document</label>
+                    <p-select
+                        id="typePieceIdentite"
+                        [options]="typePieces"
+                        formControlName="typePieceIdentite"
+                        optionLabel="label"
+                        optionValue="value"
+                        placeholder="Sélectionner un type">
+                    </p-select>
+                </div>
+
+                <div class="col-12 md:col-6 field">
+                    <label for="numeroPieceIdentite">Numéro de la pièce</label>
+                    <input pInputText id="numeroPieceIdentite" formControlName="numeroPieceIdentite" />
+                </div>
+
+                <div class="col-6 field">
+                    <label>Photo de Profil / Identité</label>
+                    <div class="photo-upload-section">
+                        <div *ngIf="registerForm.get('photoUrl')?.value" class="mb-3">
+                            <img [src]="registerForm.get('photoUrl')?.value" alt="Aperçu" style="max-height: 100px; border-radius: 50%;">
+                        </div>
+
+                        <p-fileUpload name="photo" mode="basic" chooseLabel="Choisir une photo"
+                                      accept="image/*" maxFileSize="4000000" (onSelect)="onPhotoUpload($event)"
+                                      [auto]="true" styleClass="p-button-outlined"></p-fileUpload>
+                        <p class="text-sm text-500 mt-2">Format supporté: JPG, PNG. Max 4MB</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <i class="pi pi-lock"></i> Sécurité du Compte
+            </div>
+            <div class="grid form-grid">
+                <div class="col-12 md:col-6 field">
+                    <label for="login">Nom d'utilisateur</label>
+                    <input pInputText id="login" formControlName="login" />
+                </div>
+                <div class="col-12 md:col-6 field">
+                    <label for="password">Mot de passe</label>
+                    <p-password id="password" formControlName="password" [toggleMask]="true"
+                                promptLabel="Entrez un mot de passe" weakLabel="Faible"
+                                mediumLabel="Moyen" strongLabel="Fort"></p-password>
+                </div>
+            </div>
+
+            <div class="actions-area">
+                <p-button label="S'inscrire"
+                          icon="pi pi-user-plus"
+                          type="submit"
+                          styleClass="btn-submit"
+                          [loading]="loading"
+                          [disabled]="registerForm.invalid">
+                </p-button>
+                <p class="mt-3">J'ai déjà un compte ?
+                    <a href="/auth/connexion" class="btn-login">
+                        <span class="underline">Se connecter</span>
+                    </a>
+                </p>
+            </div>
+        </form>
+    </p-card>
+</div>
+
+<p-toast></p-toast>

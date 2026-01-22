@@ -16,13 +16,13 @@ export class BankingLanding {
     router = inject(Router);
     // Logique pour la gestion du scroll ou animations
     navigateToLogin() {
-        this.router.navigate(['auth/connexion']);
+        this.router.navigate(['/auth/connexion']);
 
 
     }
 
     navigateToRegister() {
-        this.router.navigate(['auth/register']);
+        this.router.navigate(['auth/enregistrement']);
 
     }
 }

@@ -1,0 +1,71 @@
+<div class="auth-container">
+    <p-toast/>
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="logo">G-eBank<span>.</span></div>
+            <h2>Connexion</h2>
+            <p>Accéder à votre compte sécurisé.</p>
+        </div>
+
+        <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <div class="field">
+                <label for="email">Email</label>
+                <span class="p-input-icon-left w-full">
+                    <i class="pi pi-envelope"></i>
+                    <input type="text"
+                           pInputText
+                           id="email"
+                           formControlName="email"
+                           placeholder="votre@gmail.com"
+                           class="w-full"
+                           [class.ng-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" />
+                </span>
+                @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                    <small class="p-error">
+                        Un email valide est requis.
+                    </small>
+                }
+            </div>
+
+            <div class="field">
+                <label for="password">Mot de passe</label>
+                <p-password
+                    id="password"
+                    formControlName="password"
+                    [toggleMask]="true"
+                    [feedback]="true"
+                    promptLabel="Force du mot de passe"
+                    weakLabel="Faible"
+                    mediumLabel="Moyen"
+                    strongLabel="Fort"
+                    placeholder="votre mot de passe"
+                    class="w-full"
+                    inputStyleClass="w-full"
+                    [class.ng-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                </p-password>
+                @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                    <small class="p-error">
+                        Le mot de passe est obligatoire (min. 8 caractères).
+                    </small>
+                }
+
+            </div>
+
+            <div class="auth-actions">
+                <button pButton
+                        pRipple
+                        type="submit"
+                        [disabled]="loginForm.invalid"
+                        label="Se connecter"
+                        class="p-button-raised login-submit-btn w-full">
+                </button>
+            </div>
+        </form>
+
+        <div class="auth-footer">
+            <button pButton pRipple label="Mot de passe oublié ?" class="p-button-text forgot-password-btn"></button>
+            <div class="divider">OU</div>
+            <button pButton pRipple label="Créer un compte" class="p-button-outlined register-link-btn" (click)="navigateToRegister()"></button>
+        </div>
+    </div>
+</div>

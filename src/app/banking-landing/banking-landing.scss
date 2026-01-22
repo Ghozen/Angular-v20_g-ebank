@@ -43,7 +43,7 @@ $light-gray: #f8fafc;
 
     .login-btn {
         color: $soft-midnight !important;
-        &:hover { background: rgba($soft-midnight, 0.05) !important; }
+        &:hover { background: rgba($soft-midnight, 0.25) !important; }
     }
 
     .register-btn, .yellow-btn {
@@ -68,9 +68,10 @@ $light-gray: #f8fafc;
         h1 {
             font-size: 3.5rem;
             font-weight: 900;
+            color: $white !important;
             .highlight { color: $gold-yellow; }
         }
-        p { color: #cbd5e1; font-size: 1.2rem; max-width: 600px; margin: 2rem auto; }
+        p { color: dodgerblue; font-size: 1.2rem; max-width: 600px; margin: 2rem auto; }
     }
 
     // FEATURES (Fond Blanc)
@@ -91,14 +92,14 @@ $light-gray: #f8fafc;
             gap: 2rem;
 
             .feature-card {
-                background: $light-gray;
+                background: $soft-midnight;
                 padding: 2.5rem;
                 border-radius: 20px;
                 border: 1px solid #e2e8f0;
                 transition: all 0.3s ease;
 
                 i { font-size: 2.5rem; color: $gold-yellow; margin-bottom: 1.5rem; display: block; }
-                h3 { color: $soft-midnight; margin-bottom: 1rem; }
+                h3 { color: $white; margin-bottom: 1rem; }
                 p { color: #64748b; }
 
                 &:hover {
@@ -106,6 +107,8 @@ $light-gray: #f8fafc;
                     transform: translateY(-5px);
                     background: $white;
                     box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                    h3 { color: $soft-midnight; margin-bottom: 1rem; }
+
                 }
             }
         }

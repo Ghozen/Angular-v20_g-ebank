@@ -4,6 +4,7 @@ import { Dashboard } from '@/pages/dashboard/dashboard';
 import { Landing } from '@/pages/landing/landing';
 import { Notfound } from '@/pages/notfound/notfound';
 import { BankingLanding } from '@/banking-landing/banking-landing';
+import { authGuard } from '@/pages/auth/auth-guard';
 
 
 export const appRoutes: Routes = [
@@ -15,6 +16,7 @@ export const appRoutes: Routes = [
     {
         path: 'app',
         component: AppLayout,
+        canActivate: [authGuard], // Protection au niveau du parent pour plus de sécurité
         children: [
             { path: '', component: Dashboard },
             { path: 'uikit', loadChildren: () => import('@/pages/g-ebank/uikit.routes') },

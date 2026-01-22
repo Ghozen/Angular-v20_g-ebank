@@ -11,20 +11,21 @@ import { RefreshTokenDisplayComponent } from '@/pages/g-ebank/refresh-token/refr
 import { SystemParameterDisplayComponent } from '@/pages/g-ebank/system-parameter/system-parameter-display/system-parameter-display.component';
 import { TransactionDisplayComponent } from '@/pages/g-ebank/transaction/transaction-display/transaction-display.component';
 import { UtilisateurDisplayComponent } from '@/pages/g-ebank/utilisateur/utilisateur-display/utilisateur-display.component';
+import { authGuard } from '@/pages/auth/auth-guard';
 
 
 export default [
-    {path: 'client', component: ClientComponent},
-    {path: 'audit', component: AuditLogDisplayComponent},
-    {path: 'beneficiaire',component:BeneficiaireDisplayComponent},
-    {path: 'compte', component: CompteDisplayComponent},
-    {path: 'notification', component: NotificationDisplayComponent},
-    {path: 'otp-code', component: OtpCodeDisplayComponent},
-    {path: 'pass-word', component: PasswordResetTokenDisplayComponent},
-    {path: 'pdf-statement', component: PdfStatementDisplayComponent},
-    {path: 'refresh-token', component: RefreshTokenDisplayComponent},
-    {path: 'system-parameter', component: SystemParameterDisplayComponent},
-    {path: 'transaction', component: TransactionDisplayComponent},
-    {path: 'utilisateur', component: UtilisateurDisplayComponent},
+    {path: 'client', component: ClientComponent,canActivate: [authGuard]},
+    {path: 'audit', component: AuditLogDisplayComponent,canActivate: [authGuard]},
+    {path: 'beneficiaire',component:BeneficiaireDisplayComponent,canActivate: [authGuard]},
+    {path: 'compte', component: CompteDisplayComponent,canActivate: [authGuard]},
+    {path: 'notification', component: NotificationDisplayComponent,canActivate: [authGuard]},
+    {path: 'otp-code', component: OtpCodeDisplayComponent,canActivate: [authGuard]},
+    {path: 'pass-word', component: PasswordResetTokenDisplayComponent,canActivate: [authGuard]},
+    {path: 'pdf-statement', component: PdfStatementDisplayComponent,canActivate: [authGuard]},
+    {path: 'refresh-token', component: RefreshTokenDisplayComponent,canActivate: [authGuard]},
+    {path: 'system-parameter', component: SystemParameterDisplayComponent,canActivate: [authGuard]},
+    {path: 'transaction', component: TransactionDisplayComponent,canActivate: [authGuard]},
+    {path: 'utilisateur', component: UtilisateurDisplayComponent,canActivate: [authGuard]},
     { path: '**', redirectTo: '/notfound' }
 ] as Routes;
