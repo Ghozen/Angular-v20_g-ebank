@@ -32,7 +32,7 @@ export class Connexion implements OnInit {
     ngOnInit() {
         // On garde le nom "email" pour le HTML, mais il servira de Login/Email
         this.loginForm = this.fb.group({
-            email: ['', [Validators.required]],
+            email: ['', [Validators.required, Validators.email]],
             password: ['', [Validators.required, Validators.minLength(8)]]
         });
     }

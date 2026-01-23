@@ -18,7 +18,7 @@ export const appRoutes: Routes = [
         component: AppLayout,
         canActivate: [authGuard], // Protection au niveau du parent pour plus de sécurité
         children: [
-            { path: '', component: Dashboard },
+            { path: '', component: Dashboard,canActivate: [authGuard] },
             { path: 'uikit', loadChildren: () => import('@/pages/g-ebank/uikit.routes') },
             { path: 'pages', loadChildren: () => import('./app/pages/pages.routes') }
         ]

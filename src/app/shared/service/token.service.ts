@@ -22,10 +22,11 @@ export class TokenService {
     /**
      * Permet la connexion avec le login ou l'email
      */
+
+
     login(credentials: any): Observable<any> {
-        // Transformation pour correspondre au backend
         const loginPayload = {
-            login: credentials.email,
+            login: credentials.email, // Envoie l'email au backend dans le champ 'login'
             password: credentials.password
         };
 
