@@ -107,7 +107,7 @@ export class Enregistrement implements OnInit {
                 this.loading = false;
                 // res.data contient l'utilisateur sauvegardé avec son ID
                 const userId = res.data.idUser;
-                this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Code OTP envoyé !' });
+                this.messageService.add({ severity: 'success', summary: 'Succès', detail: 'Compte crée avec succès, Code OTP envoyé !' });
 
                 // Redirection vers la page OTP avec l'ID en paramètre
                 setTimeout(() => {

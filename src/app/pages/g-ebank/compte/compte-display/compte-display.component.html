@@ -1,1 +1,105 @@
-<p>compte-display.component works!</p>
+<div class="p-4 bg-gray-50 min-h-screen">
+    <div class="flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="text-3xl font-bold text-900 m-0">Mon Espace Bancaire</h1>
+            <p class="text-600">Gérez vos comptes et suivez vos transactions en temps réel.</p>
+        </div>
+        <div class="flex gap-2">
+            <p-button label="Nouveau Compte" icon="pi pi-plus"
+                      severity="primary" styleClass="p-button-raised"
+                      (onClick)="onOpenNewAccount()"></p-button>
+            <p-button label="Télécharger Relevé" icon="pi pi-file-pdf"
+                      severity="danger" outlined
+                      (onClick)="onDownloadPDF()"></p-button>
+        </div>
+    </div>
+
+    @if (account()) {
+        <div class="grid">
+            <div class="col-12 lg:col-4">
+                <p-card class="h-full border-none shadow-4 surface-card border-left-3 border-blue-500">
+                    <div class="flex justify-content-between mb-3">
+                        <div>
+                            <span class="block text-500 font-semibold mb-2">SOLDE TOTAL</span>
+                            <div class="text-900 font-bold text-4xl">
+                                {{ account()?.solde | number:'1.2-2' }} <span class="text-lg">{{ account()?.devise }}</span>
+                            </div>
+                        </div>
+                        <div class="flex align-items-center justify-content-center bg-blue-100 border-round" style="width:3.5rem;height:3.5rem">
+                            <i class="pi pi-wallet text-blue-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <p-divider></p-divider>
+                    <div class="flex align-items-center justify-content-between">
+                        <span class="text-600 font-medium"><i class="pi pi-credit-card mr-2"></i>{{ account()?.numeroCompte }}</span>
+                        <p-tag [value]="account()?.typeCompte" severity="info"></p-tag>
+                    </div>
+                </p-card>
+            </div>
+
+            <div class="col-12 lg:col-8">
+                <p-card header="Historique des Opérations récents" class="shadow-4">
+                    <p-table [value]="transactions()" [rows]="6" [paginator]="true" [loading]="loading()"
+                             responsiveLayout="scroll" class="p-datatable-striped">
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th>Date & Heure</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th class="text-right">Montant</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-tx>
+                            <tr>
+                                <td class="text-600">{{ tx.dateOperation | date:'dd MMM yyyy, HH:mm' }}</td>
+                                <td>
+                                    <p-tag [value]="tx.type"
+                                           [severity]="tx.type === 'DEPOT' ? 'success' : 'warn'"></p-tag>
+                                </td>
+                                <td class="font-medium">{{ tx.description }}</td>
+                                <td class="text-right font-bold"
+                                    [ngClass]="{'text-green-600': tx.type === 'DEPOT', 'text-red-600': tx.type !== 'DEPOT'}">
+                                    {{ tx.type === 'DEPOT' ? '+' : '-' }} {{ tx.montant | number:'1.2-2' }}
+                                </td>
+                            </tr>
+                        </ng-template>
+                        @if (transactions().length === 0) {
+                            <ng-template pTemplate="emptymessage">
+                                <tr>
+                                    <td colspan="4" class="text-center p-4">Aucune transaction trouvée.</td>
+                                </tr>
+                            </ng-template>
+                        }
+                    </p-table>
+                </p-card>
+            </div>
+        </div>
+    } @else {
+        <div class="flex flex-column align-items-center justify-content-center p-8">
+            <i class="pi pi-spin pi-spinner text-4xl text-blue-500 mb-3"></i>
+            <p class="text-600 font-medium">Chargement de vos informations bancaires...</p>
+        </div>
+    }
+</div>
+
+<p-dialog
+    header="Ouverture d'un Nouveau Compte"
+    [(visible)]="displayNewAccountModal"
+    [modal]="true"
+    [style]="{width: '500px'}"
+    [draggable]="false"
+    [resizable]="false"
+    styleClass="p-fluid shadow-6">
+
+    <div class="p-2">
+        <div class="text-center mb-4">
+            <i class="pi pi-university text-primary text-5xl mb-3"></i>
+            <p class="text-600">Complétez les informations pour activer votre nouveau compte bancaire.</p>
+        </div>
+
+        <app-compte-edit
+            (onSave)="handleSaveAccount($event)"
+            (onCancel)="displayNewAccountModal.set(false)">
+        </app-compte-edit>
+    </div>
+</p-dialog>

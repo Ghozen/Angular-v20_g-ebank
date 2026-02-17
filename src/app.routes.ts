@@ -14,18 +14,29 @@ export const appRoutes: Routes = [
     },
 
     {
+        path: 'auth',
+        loadChildren: () => import('./app/pages/auth/auth.routes')
+    },
+
+    {
         path: 'app',
         component: AppLayout,
         canActivate: [authGuard], // Protection au niveau du parent pour plus de sécurité
         children: [
-            { path: '', component: Dashboard,canActivate: [authGuard] },
+            { path: '', component: Dashboard },
+            {
+                path: 'mes-comptes',
+                loadComponent: () => import('./app/pages/g-ebank/compte/compte-display/compte-display.component').then(m => m.CompteDisplayComponent)
+            },
+            { path: '', redirectTo: 'mes-comptes', pathMatch: 'full' },
             { path: 'uikit', loadChildren: () => import('@/pages/g-ebank/uikit.routes') },
             { path: 'pages', loadChildren: () => import('./app/pages/pages.routes') }
         ]
     },
-    { path: 'landing', component: Landing },
-    { path: 'notfound', component: Notfound },
-    { path: 'auth', loadChildren: () => import('./app/pages/auth/auth.routes') },
+    { path: '', redirectTo: '/auth/connexion', pathMatch: 'full' },
+   // { path: 'landing', component: Landing },
+   // { path: 'notfound', component: Notfound },
+    //{ path: 'auth', loadChildren: () => import('./app/pages/auth/auth.routes') },
     { path: '**', redirectTo: '/notfound' },
 
 

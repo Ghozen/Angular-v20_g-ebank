@@ -8,7 +8,7 @@ import { PasswordModule } from 'primeng/password';
 import { RippleModule } from 'primeng/ripple';
 import { ToastModule } from 'primeng/toast';
 import { MessageService } from 'primeng/api';
-import { TokenService } from '@/shared/service/token.service';
+import { AuthService } from '@/shared/service/auth.service'; // Utiliser AuthService
 
 @Component({
     selector: 'app-connexion',
@@ -24,13 +24,13 @@ import { TokenService } from '@/shared/service/token.service';
 export class Connexion implements OnInit {
     private fb = inject(FormBuilder);
     private router = inject(Router);
-    private tokenService = inject(TokenService);
+    private authService = inject(AuthService);
     private messageService = inject(MessageService);
 
     loginForm!: FormGroup;
+    loading: boolean = false;
 
     ngOnInit() {
-        // On garde le nom "email" pour le HTML, mais il servira de Login/Email
         this.loginForm = this.fb.group({
             email: ['', [Validators.required, Validators.email]],
             password: ['', [Validators.required, Validators.minLength(8)]]
@@ -39,29 +39,53 @@ export class Connexion implements OnInit {
 
     onLogin() {
         if (this.loginForm.valid) {
-            this.tokenService.login(this.loginForm.value).subscribe({
+            this.authService.login(this.loginForm.value).subscribe({
                 next: () => {
                     this.messageService.add({
                         severity: 'success',
                         summary: 'Succès',
                         detail: 'Authentification réussie'
                     });
-                    // Redirection vers le Dashboard (route /app)
-                    setTimeout(() => this.router.navigate(['/app']), 600);
+                    // Redirection vers le futur composant mes-comptes
+                    setTimeout(() => this.router.navigate(['/app/mes-comptes']), 600);
                 },
-                error: (err) => {
+                error: () => {
                     this.messageService.add({
                         severity: 'error',
                         summary: 'Erreur',
-                        detail: 'Identifiants invalides ou compte non activé'
+                        detail: 'Identifiants invalides'
                     });
                 }
             });
-        } else {
-            this.loginForm.markAllAsTouched();
         }
     }
 
+  /*
+    onLogin() {
+        if (this.loginForm.valid) {
+            this.loading = true;
+            this.authService.login(this.loginForm.value).subscribe({
+                next: () => {
+                    this.messageService.add({
+                        severity: 'success',
+                        summary: 'Bienvenue',
+                        detail: 'Connexion réussie...'
+                    });
+                    // Redirection vers l'espace client (mes-comptes)
+                    setTimeout(() => this.router.navigate(['/app/mes-comptes']), 1000);
+                },
+                error: (err) => {
+                    this.loading = false;
+                    this.messageService.add({
+                        severity: 'error',
+                        summary: 'Échec',
+                        detail: 'Email ou mot de passe incorrect.'
+                    });
+                }
+            });
+        }
+    }
+*/
     navigateToRegister() {
         this.router.navigate(['auth/enregistrement']);
     }

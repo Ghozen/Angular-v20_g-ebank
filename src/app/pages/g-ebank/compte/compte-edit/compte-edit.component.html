@@ -1,1 +1,61 @@
-<p>compte-edit.component works!</p>
+<form [formGroup]="accountForm" (ngSubmit)="submitForm()" class="p-fluid">
+
+    <div class="field mb-4">
+        <label class="block font-bold mb-3 text-900">Type de compte</label>
+        <p-selectButton
+            [options]="accountTypes"
+            formControlName="typeCompte"
+            optionLabel="label"
+            optionValue="value"
+            styleClass="w-full custom-select-button">
+            <ng-template pTemplate="item" let-item>
+                <div class="flex flex-column align-items-center gap-2 p-2">
+                    <i [class]="item.icon + ' text-xl'"></i>
+                    <span class="font-medium">{{ item.label }}</span>
+                </div>
+            </ng-template>
+        </p-selectButton>
+    </div>
+
+    <div class="field mb-4 mt-5">
+        <p-floatLabel>
+            <p-iconField iconPosition="left">
+                <p-inputIcon styleClass="pi pi-id-card"></p-inputIcon>
+                <input pInputText id="accountNum" formControlName="numeroCompte" autocomplete="off" />
+            </p-iconField>
+            <label for="accountNum">Identifiant unique du compte</label>
+        </p-floatLabel>
+        @if (accountForm.get('numeroCompte')?.touched && accountForm.get('numeroCompte')?.invalid) {
+            <small class="p-error block mt-1 ml-2">Format de numéro de compte invalide.</small>
+        }
+    </div>
+
+    <div class="grid mt-2">
+        <div class="field col-12 md:col-5">
+            <label class="block font-bold mb-2 text-700">Devise</label>
+            <p-selectButton
+                [options]="currencies"
+                formControlName="devise"
+                optionLabel="label"
+                optionValue="value">
+            </p-selectButton>
+        </div>
+
+        <div class="field col-12 md:col-7">
+            <label class="block font-bold mb-2 text-700">Solde d'ouverture</label>
+            <p-inputNumber
+                formControlName="soldeInitial"
+                mode="currency"
+                [currency]="accountForm.get('devise')?.value"
+                locale="fr-FR"
+                [min]="0"
+                styleClass="w-full">
+            </p-inputNumber>
+        </div>
+    </div>
+
+    <div class="flex justify-content-end gap-2 mt-5 pt-3 border-top-1 border-100">
+        <p-button label="Annuler" severity="secondary" [text]="true" (onClick)="cancel()"></p-button>
+        <p-button label="Activer le compte" icon="pi pi-check" type="submit" [disabled]="accountForm.invalid" class="p-button-raised"></p-button>
+    </div>
+</form>

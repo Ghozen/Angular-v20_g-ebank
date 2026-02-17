@@ -1,16 +1,11 @@
 import { Injectable, signal, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Observable, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class TokenService {
     private readonly TOKEN_KEY = 'auth_token';
     private readonly USER_KEY = 'auth_user';
-    private http = inject(HttpClient);
     private router = inject(Router);
-    private apiUrl = `${environment.backend_url}/api/auth`;
 
     currentUser = signal<any>(this.getStoredUser());
 
@@ -19,32 +14,32 @@ export class TokenService {
         try { return user ? JSON.parse(user) : null; } catch { return null; }
     }
 
-    /**
-     * Permet la connexion avec le login ou l'email
-     */
-
-
-    login(credentials: any): Observable<any> {
-        const loginPayload = {
-            login: credentials.email, // Envoie l'email au backend dans le champ 'login'
-            password: credentials.password
-        };
-
-        return this.http.post<any>(`${this.apiUrl}/login`, loginPayload).pipe(
-            tap(response => {
-                // Extraction du token depuis ApiResponse.data
-                const jwtData = response.data;
-                if (jwtData && jwtData.token) {
-                    localStorage.setItem(this.TOKEN_KEY, jwtData.token);
-                    localStorage.setItem(this.USER_KEY, JSON.stringify(jwtData));
-                    this.currentUser.set(jwtData);
-                }
-            })
-        );
+    // Correction : Ajout de la méthode saveToken qui était manquante
+    saveToken(token: string): void {
+        localStorage.setItem(this.TOKEN_KEY, token);
     }
 
-    getToken(): string | null { return localStorage.getItem(this.TOKEN_KEY); }
-    isLoggedIn(): boolean { return !!this.getToken(); }
+    saveUser(user: any): void {
+        localStorage.setItem(this.USER_KEY, JSON.stringify(user));
+        this.currentUser.set(user);
+    }
+
+    getToken(): string | null {
+        return localStorage.getItem(this.TOKEN_KEY);
+    }
+
+    isTokenExpired(): boolean {
+        const token = this.getToken();
+        if (!token) return true;
+        try {
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return (Math.floor((new Date).getTime() / 1000)) >= payload.exp;
+        } catch { return true; }
+    }
+
+    isLoggedIn(): boolean {
+        return !!this.getToken() && !this.isTokenExpired();
+    }
 
     logout() {
         localStorage.clear();

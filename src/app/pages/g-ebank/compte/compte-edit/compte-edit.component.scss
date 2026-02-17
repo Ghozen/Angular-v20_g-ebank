@@ -1,0 +1,37 @@
+:host {
+    ::ng-deep {
+        /* Personnalisation du SelectButton pour un look "App Mobile" */
+        .custom-select-button.p-selectbutton {
+            display: flex;
+            gap: 10px;
+            background: transparent;
+            border: none;
+
+            .p-button {
+                flex: 1;
+                background: #ffffff;
+                border: 1px solid #dee2e6;
+                color: #495057;
+                border-radius: 12px !important; // Bordures arrondies
+                transition: all 0.2s;
+
+                &.p-highlight {
+                    background: var(--primary-color);
+                    border-color: var(--primary-color);
+                    color: #ffffff;
+                    box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.3);
+                }
+
+                &:not(.p-highlight):hover {
+                    background: #f8fafc;
+                    border-color: var(--primary-color);
+                }
+            }
+        }
+
+        /* Style pour les champs de saisie */
+        .p-inputtext {
+            border-radius: 10px;
+        }
+    }
+}

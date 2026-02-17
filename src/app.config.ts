@@ -1,8 +1,6 @@
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScrolling } from '@angular/router';
-import Aura from '@primeuix/themes/aura';
 import Lara from '@primeng/themes/lara';
 import Nora from '@primeng/themes/nora';
 import { providePrimeNG } from 'primeng/config';
@@ -10,6 +8,9 @@ import { appRoutes } from './app.routes';
 import { definePreset } from '@primeng/themes';
 import { MessageService } from 'primeng/api';
 import { authInterceptor } from '@/shared/service/auth-interceptor';
+import { errorInterceptor } from '@/shared/service/error-interceptor';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+
 /*
 Les Thèmes Disponibles (Presets)
 
@@ -43,12 +44,18 @@ const MyCustomTheme = definePreset(Lara, {
 export const appConfig: ApplicationConfig = {
     providers: [
         MessageService,
-        provideRouter(appRoutes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
-        provideHttpClient(withInterceptors([authInterceptor])),
         provideAnimationsAsync(),
+        provideRouter(appRoutes, withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }), withEnabledBlockingInitialNavigation()),
+        provideHttpClient(withInterceptors([
+            authInterceptor, // ajoute le token aux rêquetes
+            errorInterceptor , // Gère l'expiration du token
+        ])),
+         // Requis pour p-dialog et les effets visuels
+        provideHttpClient(),  // Requis pour AccountService
         providePrimeNG({ theme: {
                 preset: Nora,
                 options: { darkModeSelector: '.app-dark' }
-        } })
+        } }),
+         // Ajoutez ceci ici
     ]
 };
